@@ -1,0 +1,16 @@
+{
+  "hidden": 128,
+  "dropout": 0.11076439987335461,
+  "lr": 0.002874931865368287,
+  "weight_decay": 1e-05,
+  "batch_size": 64,
+  "emb_dim": 8,
+  "batch_norm": false,
+  "head_deep": false,
+  "W_PHYS": {
+    "lambda": 0.005,
+    "Cp": 0.001,
+    "Ab": 0.0005,
+    "Rc": 0.005
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "rho_i": {
+    "argile": {
+      "Aucun": 2650.0,
+      "Illite": 1933.3579434345959,
+      "Kaolinite": 1862.7624625527214,
+      "Laterite": 1793.5713775283077,
+      "Mix": 1830.2913088769938,
+      "Non caracterisee": 1773.9350816986098,
+      "Smectite_Montmo": 1856.6861709085624
+    },
+    "renfort": {
+      "Autre": 1318.5157663931054,
+      "Bio_aggregat": 750.0000142251288,
+      "Fibre_longue": 750.0000007400649,
+      "Paille_cereale": 750.0000023490138,
+      "Residu_arbore": 750.0000301033901,
+      "Sans renfort": 750.8216877818436
+    },
+    "liant": {
+      "Bio-liant": 1305.2392059010645,
+      "Ciment": 1576.7886818948957,
+      "Liant mineral": 1150.0000029218493,
+      "Sans liant": 2400.0
+    }
+  },
+  "lambda_i": {
+    "argile": {
+      "Aucun": 1.4,
+      "Illite": 2.1479449777768087,
+      "Kaolinite": 0.9317074217912991,
+      "Laterite": 0.9935784026419587,
+      "Mix": 0.7000002125143591,
+      "Non caracterisee": 0.7000000000000002,
+      "Smectite_Montmo": 0.7500000000000001
+    },
+    "renfort": {
+      "Autre": 0.10499921506590972,
+      "Bio_aggregat": 0.0325004344866071,
+      "Fibre_longue": 0.03500022425839304,
+      "Paille_cereale": 0.037500119703596325,
+      "Residu_arbore": 0.030003982232558717,
+      "Sans renfort": 0.1049719412069627
+    },
+    "liant": {
+      "Bio-liant": 0.4500050280744474,
+      "Ciment": 0.7000032292034365,
+      "Liant mineral": 0.3875100674388318,
+      "Sans liant": 1.0
+    }
+  },
+  "Cp_i": {
+    "argile": {
+      "Aucun": 880.0,
+      "Illite": 450.20745908867696,
+      "Kaolinite": 1120.3991546901595,
+      "Laterite": 1017.0480566853034,
+      "Mix": 745.6373424358666,
+      "Non caracterisee": 773.3801841582577,
+      "Smectite_Montmo": 835.9200077081326
+    },
+    "renfort": {
+      "Autre": 2249.9999905914674,
+      "Bio_aggregat": 2249.999815434363,
+      "Fibre_longue": 750.0000009109519,
+      "Paille_cereale": 2324.9993252655254,
+      "Residu_arbore": 700.0000575493341,
+      "Sans renfort": 912.9209741018633
+    },
+    "liant": {
+      "Bio-liant": 450.00005144493144,
+      "Ciment": 420.0000393302885,
+      "Liant mineral": 1051.5067930676062,
+      "Sans liant": 900.0
+    }
+  },
+  "Ab": {
+    "k": 1.4999999999999858
+  },
+  "Rc": {
+    "A": 2.8566535576707692,
+    "B": 0.050000000000436265
+  },
+  "delta_p": {
+    "a_0": -11.902462192645567,
+    "a_1": -0.4210704624531804,
+    "a_2": -0.033061923051495336,
+    "a_3": -0.0003399591531560301,
+    "a_4": 0.042289526499480506
+  },
+  "lambda_air": 0.026,
+  "convention_mappers": "v4 (arg_fam, ren_fam, lia_fam)",
+  "dataset": "Dataset-general-v3.xlsx",
+  "n_train": 597,
+  "bornes_relatives": 0.5
+}

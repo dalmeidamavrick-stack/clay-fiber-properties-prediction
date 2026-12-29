@@ -1,0 +1,100 @@
+{
+  "random": {
+    "rho_d": {
+      "params": {
+        "n_estimators": 350,
+        "max_depth": 5,
+        "learning_rate": 0.12904544994387304,
+        "min_child_weight": 9,
+        "subsample": 0.6141632548033398,
+        "colsample_bytree": 0.5837891538451179,
+        "reg_alpha": 0.0906058408359259,
+        "reg_lambda": 0.09145643375106631
+      },
+      "cv_r2_moy": 0.837107775753509,
+      "n_train": 357,
+      "elapsed_s": 113.53875851631165,
+      "n_trials": 60,
+      "log_target": false,
+      "bestof_source": "optuna"
+    },
+    "lambda": {
+      "params": {
+        "booster": "gbtree",
+        "n_estimators": 1350,
+        "max_depth": 8,
+        "learning_rate": 0.19064528606526374,
+        "min_child_weight": 5,
+        "subsample": 0.8093021098762762,
+        "colsample_bytree": 0.47955554441602255,
+        "reg_alpha": 0.07969407706597872,
+        "reg_lambda": 0.00025086506148005235,
+        "gamma": 0.009598690387622066
+      },
+      "cv_r2_moy": 0.8838480748372631,
+      "n_train": 238,
+      "elapsed_s": 268.8,
+      "n_trials": 100,
+      "log_target": false,
+      "bestof_source": "v5"
+    },
+    "Cp": {
+      "params": {
+        "booster": "dart",
+        "n_estimators": 650,
+        "max_depth": 5,
+        "learning_rate": 0.10325930795828196,
+        "min_child_weight": 9,
+        "subsample": 0.9684547013721931,
+        "colsample_bytree": 0.9593316673074297,
+        "reg_alpha": 0.2573282951739208,
+        "reg_lambda": 4.6665057719620474e-07,
+        "gamma": 4.6849239429446605,
+        "rate_drop": 0.10922970320361583,
+        "skip_drop": 0.46706144552539397
+      },
+      "cv_r2_moy": 0.6763207001266913,
+      "n_train": 113,
+      "elapsed_s": 266.9,
+      "n_trials": 100,
+      "log_target": false,
+      "bestof_source": "v5"
+    },
+    "Ab": {
+      "params": {
+        "n_estimators": 550,
+        "max_depth": 4,
+        "learning_rate": 0.005033451826652983,
+        "min_child_weight": 1,
+        "subsample": 0.6321836393044733,
+        "colsample_bytree": 0.9151889228374666,
+        "reg_alpha": 4.498866683003396e-07,
+        "reg_lambda": 5.8225578059781495e-06
+      },
+      "cv_r2_moy": 0.04640115535440348,
+      "n_train": 80,
+      "elapsed_s": 125.38915944099426,
+      "n_trials": 60,
+      "log_target": true,
+      "bestof_source": "optuna"
+    },
+    "Rc": {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 5,
+        "learning_rate": 0.06138607681789369,
+        "min_child_weight": 1,
+        "subsample": 0.889048299973665,
+        "colsample_bytree": 0.6748702711778823,
+        "reg_alpha": 1.1831904471572553e-05,
+        "reg_lambda": 1.2890086009943465e-07
+      },
+      "cv_r2_moy": 0.7832422766251653,
+      "n_train": 337,
+      "elapsed_s": 171.8945300579071,
+      "n_trials": 60,
+      "log_target": false,
+      "bestof_source": "optuna"
+    }
+  }
+}

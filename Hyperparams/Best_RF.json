@@ -1,0 +1,83 @@
+{
+  "random": {
+    "rho_d": {
+      "params": {
+        "bootstrap": true,
+        "n_estimators": 1000,
+        "max_depth": 28,
+        "min_samples_split": 3,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_samples": 0.9651946117843798
+      },
+      "cv_r2_moy": 0.7963963055331664,
+      "n_train": 296,
+      "elapsed_s": 225.8,
+      "n_trials": 80,
+      "log_target": false,
+      "bestof_source": "v5"
+    },
+    "lambda": {
+      "params": {
+        "n_estimators": 250,
+        "max_depth": 11,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 0.3744609142036574
+      },
+      "cv_r2_moy": 0.8420755086213249,
+      "n_train": 295,
+      "elapsed_s": 68.3235411643982,
+      "n_trials": 60,
+      "log_target": false,
+      "bestof_source": "optuna"
+    },
+    "Cp": {
+      "params": {
+        "bootstrap": true,
+        "n_estimators": 500,
+        "max_depth": 15,
+        "min_samples_split": 4,
+        "min_samples_leaf": 1,
+        "max_features": "0.5",
+        "max_samples": 0.9665813938270466
+      },
+      "cv_r2_moy": 0.633052950212642,
+      "n_train": 113,
+      "elapsed_s": 142.5,
+      "n_trials": 80,
+      "log_target": false,
+      "bestof_source": "v5"
+    },
+    "Ab": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "min_samples_leaf": 1,
+        "max_features": 0.9303621772404747
+      },
+      "cv_r2_moy": 0.09727158746158367,
+      "n_train": 80,
+      "elapsed_s": 106.70639228820801,
+      "n_trials": 60,
+      "log_target": true,
+      "bestof_source": "optuna"
+    },
+    "Rc": {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 17,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 0.5446441628422483
+      },
+      "cv_r2_moy": 0.7287510266009537,
+      "n_train": 337,
+      "elapsed_s": 62.884228467941284,
+      "n_trials": 60,
+      "log_target": false,
+      "bestof_source": "optuna"
+    }
+  }
+}
