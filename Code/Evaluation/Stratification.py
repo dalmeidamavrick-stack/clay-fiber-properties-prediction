@@ -28,15 +28,15 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-sys.path.insert(0, str(RACINE / "4_MLP"))
-sys.path.insert(0, str(RACINE / "5_PGNN"))
+sys.path.insert(0, str(RACINE / "Chargement"))
+sys.path.insert(0, str(RACINE / "MLP"))
+sys.path.insert(0, str(RACINE / "PGNN"))
 
-from commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees,
+from Commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees,
                     identifier_groupes_categoriels, one_hot_vers_index,
                     extraire_phases)
-from architecture_mlp import MLP
-from architecture_pgnn import PGNN
+from Architecture_mlp import MLP
+from Architecture_pgnn import PGNN
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
@@ -52,7 +52,7 @@ STRATES = [("Haute (0–3)", 0, 3),
 MODELES = ["SVR", "RF", "XGBoost", "MLP", "PGNN"]
 
 W_PROP = {"rho_d": 1.0, "lambda": 1.5, "Cp": 3.0, "Ab": 3.0, "Rc": 3.0}
-BP = RACINE / "best_params"
+BP = RACINE / "Hyperparams"
 
 
 def transformer_log(Y_arr):
@@ -84,7 +84,7 @@ def predire_modele_classique(nom, X, Y_log, feat, tr, te, cible, j):
     if len(tr_ok) < 20 or len(te_ok) < 3:
         return None, None
 
-    bp = json.loads((BP / f"best_{nom}.json").read_text(encoding="utf-8"))
+    bp = json.loads((BP / f"Best_{nom}.json").read_text(encoding="utf-8"))
     params = bp["random"][cible]["params"]
     scale_x = nom in ("SVR",)
     scale_y = nom in ("SVR",)
@@ -132,13 +132,13 @@ def predire_modele_classique(nom, X, Y_log, feat, tr, te, cible, j):
 
 def predire_neuronal(nom, data, seed):
     """Entraine MLP ou PGNN sur seed, renvoie predictions TEST pour les 5 cibles + indices test."""
-    sys.path.insert(0, str(RACINE / ("4_MLP" if nom == "MLP" else "5_PGNN")))
+    sys.path.insert(0, str(RACINE / ("MLP" if nom == "MLP" else "PGNN")))
     if nom == "MLP":
         from entrainement_et_evaluation import entrainer as ent
-        from architecture_mlp import MLP as Net
+        from Architecture_mlp import MLP as Net
     else:
         from entrainement_et_evaluation import entrainer as ent
-        from architecture_pgnn import PGNN as Net
+        from Architecture_pgnn import PGNN as Net
     # Trop complique : on reutilise la logique existante en appelant le script
     # Alternative simple : on charge les metriques_<MODELE>.json qui a les R² par seed
     return None

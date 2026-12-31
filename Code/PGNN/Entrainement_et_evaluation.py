@@ -14,12 +14,12 @@ if __name__ == "__main__":
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
+sys.path.insert(0, str(RACINE / "Chargement"))
 sys.path.insert(0, str(BASE))
-from commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees,
+from Commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees,
                     identifier_groupes_categoriels, one_hot_vers_index, extraire_phases,
                     exporter_metriques_xlsx)
-from architecture_pgnn import PGNN
+from Architecture_pgnn import PGNN
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
@@ -30,7 +30,7 @@ NOM_MODELE = "PGNN"
 W_PROP = {"rho_d": 1.0, "lambda": 1.5, "Cp": 3.0, "Ab": 3.0, "Rc": 3.0}
 
 # Hyperparams Optuna V6 (archi/opt partages avec MLP + W_PHYS propres au PGNN)
-_HP = json.loads((RACINE / "best_params" / "best_PGNN.json").read_text(encoding="utf-8"))
+_HP = json.loads((RACINE / "Hyperparams" / "Best_PGNN.json").read_text(encoding="utf-8"))
 LR = float(_HP["lr"])
 BATCH = int(_HP["batch_size"])
 WEIGHT_DECAY = float(_HP["weight_decay"])

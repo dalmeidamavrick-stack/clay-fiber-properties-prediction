@@ -23,10 +23,10 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-sys.path.insert(0, str(RACINE / "4_MLP"))
-sys.path.insert(0, str(RACINE / "5_PGNN"))
-from commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees, SEED_PRINCIPAL,
+sys.path.insert(0, str(RACINE / "Chargement"))
+sys.path.insert(0, str(RACINE / "MLP"))
+sys.path.insert(0, str(RACINE / "PGNN"))
+from Commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees, SEED_PRINCIPAL,
                     identifier_groupes_categoriels, CAT_PREFIXES)
 
 from sklearn.preprocessing import StandardScaler
@@ -38,7 +38,7 @@ import torch
 
 FIG = RACINE / "figures"; FIG.mkdir(exist_ok=True)
 MET = RACINE / "metriques"; MET.mkdir(exist_ok=True)
-BP_DIR = RACINE / "best_params"
+BP_DIR = RACINE / "Hyperparams"
 
 MODELES = ["SVR", "RF", "XGBoost", "MLP", "PGNN"]
 
@@ -57,7 +57,7 @@ def regrouper_importances(importances, feature_names):
 
 
 def shap_classique(nom, X, y, tr_idx, te_idx, feature_names):
-    bp = json.loads((BP_DIR / f"best_{nom}.json").read_text(encoding="utf-8"))["random"]
+    bp = json.loads((BP_DIR / f"Best_{nom}.json").read_text(encoding="utf-8"))["random"]
     importances_par_cible = {}
     for cible in TARGETS:
         if cible not in bp: continue
@@ -106,23 +106,23 @@ def shap_classique(nom, X, y, tr_idx, te_idx, feature_names):
 def shap_neuronal(nom, X, Y, feature_names, tr_plus_val, te):
     """Pour MLP/PGNN : utilise KernelExplainer sur un modele wrappe."""
     import importlib.util
-    train_file = RACINE / (f"4_MLP" if nom == "MLP" else "5_PGNN") / "entrainement_et_evaluation.py"
+    train_file = RACINE / (f"MLP" if nom == "MLP" else "PGNN") / "entrainement_et_evaluation.py"
     spec = importlib.util.spec_from_file_location(f"train_{nom}", train_file)
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 
-    from commun import one_hot_vers_index
+    from Commun import one_hot_vers_index
     num_idx, cat_groups = identifier_groupes_categoriels(feature_names)
     cat_cards = [len(g[1]) for g in cat_groups]
 
     # Charger l'arch
     if nom == "MLP":
         from importlib.util import spec_from_file_location, module_from_spec
-        a_spec = spec_from_file_location("arch_mlp", RACINE / "4_MLP" / "architecture_mlp.py")
+        a_spec = spec_from_file_location("arch_mlp", RACINE / "MLP" / "Architecture_mlp.py")
         arch_mod = module_from_spec(a_spec); a_spec.loader.exec_module(arch_mod)
         Modele = arch_mod.MLP
     else:
         from importlib.util import spec_from_file_location, module_from_spec
-        a_spec = spec_from_file_location("arch_pgnn", RACINE / "5_PGNN" / "architecture_pgnn.py")
+        a_spec = spec_from_file_location("arch_pgnn", RACINE / "PGNN" / "Architecture_pgnn.py")
         arch_mod = module_from_spec(a_spec); a_spec.loader.exec_module(arch_mod)
         Modele = arch_mod.PGNN
 

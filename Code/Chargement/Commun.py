@@ -8,7 +8,7 @@ import pandas as pd
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 
-import charger_dataset as loader
+import Charger_dataset as loader
 
 SEEDS = (1, 2, 3, 4, 5)
 SEED_PRINCIPAL = 1
@@ -22,7 +22,7 @@ ZMAX = 6.0  # seuil Z pour les outliers
 # Prefixes des 5 groupes categoriels dans le dataset
 CAT_PREFIXES = ["arg_fam_", "lia_fam_", "ren_fam_", "eta_fam_", "geo_fam_"]
 
-PARAMS_FILE = BASE / "parametres_phases.json"
+PARAMS_FILE = BASE / "Parametres_phases.json"
 with open(PARAMS_FILE, "r", encoding="utf-8") as f:
     PARAMS_PHASES = json.load(f)
 

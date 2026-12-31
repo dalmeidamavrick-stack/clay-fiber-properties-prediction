@@ -29,11 +29,11 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-sys.path.insert(0, str(RACINE / "5_PGNN"))
-from commun import (TARGETS, LOG_TARGETS, charger_donnees,
+sys.path.insert(0, str(RACINE / "Chargement"))
+sys.path.insert(0, str(RACINE / "PGNN"))
+from Commun import (TARGETS, LOG_TARGETS, charger_donnees,
                     identifier_groupes_categoriels, one_hot_vers_index, extraire_phases)
-from architecture_pgnn import PGNN
+from Architecture_pgnn import PGNN
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import r2_score
@@ -46,7 +46,7 @@ SEED = 1
 W_PROP = {"rho_d": 1.0, "lambda": 1.5, "Cp": 3.0, "Ab": 3.0, "Rc": 3.0}
 
 # HP MLP partages (archi + opt)
-MLP_HP = json.loads((BASE / "best_MLP.json").read_text(encoding="utf-8"))
+MLP_HP = json.loads((BASE / "Best_MLP.json").read_text(encoding="utf-8"))
 LR = float(MLP_HP["lr"])
 BATCH = int(MLP_HP["batch_size"])
 WEIGHT_DECAY = float(MLP_HP["weight_decay"])
@@ -281,7 +281,7 @@ def main():
         "Rc":     study.best_params["w_Rc"],
     }
 
-    out = BASE / "best_PGNN.json"
+    out = BASE / "Best_PGNN.json"
     out.write_text(json.dumps(best_pgnn, indent=2, ensure_ascii=False, default=float),
                    encoding="utf-8")
     print(f"\nSauvegarde : {out}")

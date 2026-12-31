@@ -25,23 +25,23 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-sys.path.insert(0, str(RACINE / "4_MLP"))
-sys.path.insert(0, str(RACINE / "5_PGNN"))
-from commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees,
+sys.path.insert(0, str(RACINE / "Chargement"))
+sys.path.insert(0, str(RACINE / "MLP"))
+sys.path.insert(0, str(RACINE / "PGNN"))
+from Commun import (SEEDS, TARGETS, LOG_TARGETS, charger_donnees,
                     identifier_groupes_categoriels, one_hot_vers_index,
                     extraire_phases)
-from architecture_mlp import MLP
-from architecture_pgnn import PGNN
+from Architecture_mlp import MLP
+from Architecture_pgnn import PGNN
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 from sklearn.ensemble import RandomForestRegressor
 from xgboost import XGBRegressor
 
 MET = RACINE / "metriques"; MET.mkdir(exist_ok=True)
-BP_SVR = RACINE / "best_params" / "best_SVR.json"
-BP_RF  = RACINE / "best_params" / "best_RF.json"
-BP_XGB = RACINE / "best_params" / "best_XGBoost.json"
+BP_SVR = RACINE / "Hyperparams" / "Best_SVR.json"
+BP_RF  = RACINE / "Hyperparams" / "Best_RF.json"
+BP_XGB = RACINE / "Hyperparams" / "Best_XGBoost.json"
 
 W_PROP = {"rho_d": 1.0, "lambda": 1.5, "Cp": 3.0, "Ab": 3.0, "Rc": 3.0}
 W_PHYS = {"lambda": 0.005, "Cp": 0.001, "Ab": 0.0005, "Rc": 0.005}

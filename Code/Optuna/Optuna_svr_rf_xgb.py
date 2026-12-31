@@ -8,7 +8,7 @@ Procédure :
 - Pour chaque modèle × cible, 60 trials Optuna avec TPE + Median Pruner
 - CV 3-fold sur TRAIN+VAL (seed 1, principal)
 - Métrique maximisée : R² moyen CV
-- Sauvegarde : écrase best_params/best_<MODELE>.json avec les nouveaux hyperparams
+- Sauvegarde : écrase Hyperparams/Best_<MODELE>.json avec les nouveaux hyperparams
 
 Durée estimée : 3-5h selon la cible la plus coûteuse (SVR Rc avec C élevé).
 """
@@ -26,8 +26,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-from commun import TARGETS, LOG_TARGETS, charger_donnees
+sys.path.insert(0, str(RACINE / "Chargement"))
+from Commun import TARGETS, LOG_TARGETS, charger_donnees
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import KFold
@@ -211,7 +211,7 @@ def main():
                 out["random"][cible] = res
         print(f"[{mname}] total {time.time()-t_model:.0f}s", flush=True)
 
-        # Sauvegarde (écrase l'ancien best_params/best_<MODELE>.json)
+        # Sauvegarde (écrase l'ancien Hyperparams/Best_<MODELE>.json)
         out_file = BASE / f"best_{mname}.json"
         out_file.write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float),
                              encoding="utf-8")

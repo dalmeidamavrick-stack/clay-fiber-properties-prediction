@@ -36,9 +36,9 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-sys.path.insert(0, str(RACINE / "4_MLP"))
-from commun import TARGETS, LOG_TARGETS, charger_donnees, identifier_groupes_categoriels, one_hot_vers_index
+sys.path.insert(0, str(RACINE / "Chargement"))
+sys.path.insert(0, str(RACINE / "MLP"))
+from Commun import TARGETS, LOG_TARGETS, charger_donnees, identifier_groupes_categoriels, one_hot_vers_index
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import r2_score
@@ -263,13 +263,13 @@ def main():
     print(f"Params : {study.best_params}")
     print("=" * 78)
 
-    out = BASE / "best_MLP.json"
+    out = BASE / "Best_MLP.json"
     out.write_text(json.dumps(study.best_params, indent=2, ensure_ascii=False, default=float),
                    encoding="utf-8")
     print(f"\nSauvegarde : {out}")
 
     # Sauvegarde PGNN (meme hp) si demande
-    out_pgnn = BASE / "best_PGNN.json"
+    out_pgnn = BASE / "Best_PGNN.json"
     out_pgnn.write_text(json.dumps(study.best_params, indent=2, ensure_ascii=False, default=float),
                         encoding="utf-8")
     print(f"Sauvegarde : {out_pgnn} (hp partages)")

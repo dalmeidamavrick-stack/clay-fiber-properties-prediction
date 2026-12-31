@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Random Forest : entrainement et evaluation sur 5 seeds (TEST).
 
-Un modele RF par cible, hyperparametres repris de best_params/best_RF.json.
+Un modele RF par cible, hyperparametres repris de Hyperparams/Best_RF.json.
 Entraine sur TRAIN+VAL, evalue sur TEST pour chaque seed.
 """
 import sys, io, json, time
@@ -11,14 +11,14 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-from commun import SEEDS, TARGETS, LOG_TARGETS, charger_donnees, exporter_metriques_xlsx
+sys.path.insert(0, str(RACINE / "Chargement"))
+from Commun import SEEDS, TARGETS, LOG_TARGETS, charger_donnees, exporter_metriques_xlsx
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 
 MET = RACINE / "metriques"; MET.mkdir(exist_ok=True)
-BP = RACINE / "best_params" / "best_RF.json"
+BP = RACINE / "Hyperparams" / "Best_RF.json"
 NOM_MODELE = "RF"
 
 

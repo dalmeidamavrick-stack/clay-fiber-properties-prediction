@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Architecture MLP dynamique : charge les hyperparams depuis best_params/best_MLP.json.
+"""Architecture MLP dynamique : charge les hyperparams depuis Hyperparams/Best_MLP.json.
 
 Hyperparams tunes par Optuna V6 sur 71 features :
 - hidden, dropout, emb_dim, batch_norm, head_deep
@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 
-_BEST = Path(__file__).resolve().parent.parent / "best_params" / "best_MLP.json"
+_BEST = Path(__file__).resolve().parent.parent / "Hyperparams" / "Best_MLP.json"
 _HP = json.loads(_BEST.read_text(encoding="utf-8"))
 
 HIDDEN = int(_HP["hidden"])

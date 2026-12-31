@@ -4,7 +4,7 @@
 Pour chaque seed :
 - Partition 70-15-15 recalculee
 - Un modele SVR par cible (5 modeles)
-- Hyperparametres repris de best_params/best_SVR.json
+- Hyperparametres repris de Hyperparams/Best_SVR.json
 - Entraine sur TRAIN+VAL, evalue sur TEST
 - Metriques : R2, MAE, RMSE par cible
 
@@ -18,15 +18,15 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-from commun import SEEDS, TARGETS, LOG_TARGETS, charger_donnees, exporter_metriques_xlsx
+sys.path.insert(0, str(RACINE / "Chargement"))
+from Commun import SEEDS, TARGETS, LOG_TARGETS, charger_donnees, exporter_metriques_xlsx
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 
 MET = RACINE / "metriques"; MET.mkdir(exist_ok=True)
-BP = RACINE / "best_params" / "best_SVR.json"
+BP = RACINE / "Hyperparams" / "Best_SVR.json"
 NOM_MODELE = "SVR"
 
 

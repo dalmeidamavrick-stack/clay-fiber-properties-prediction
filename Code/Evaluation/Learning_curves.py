@@ -20,9 +20,9 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
+sys.path.insert(0, str(RACINE / "Chargement"))
 
-from commun import TARGETS, LOG_TARGETS, charger_donnees
+from Commun import TARGETS, LOG_TARGETS, charger_donnees
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
@@ -33,7 +33,7 @@ from xgboost import XGBRegressor
 MODELES = ["SVR", "RF", "XGBoost"]
 FRACTIONS = [0.2, 0.4, 0.6, 0.8, 1.0]
 SEEDS_LC = [1, 2, 3]
-BP = RACINE / "best_params"
+BP = RACINE / "Hyperparams"
 
 
 def transformer_log(Y_arr):
@@ -113,7 +113,7 @@ def main():
             tr = tr_perm[:n]
             t0 = time.time()
             for nom in MODELES:
-                bp = json.loads((BP / f"best_{nom}.json").read_text(encoding="utf-8"))
+                bp = json.loads((BP / f"Best_{nom}.json").read_text(encoding="utf-8"))
                 for j, cible in enumerate(TARGETS):
                     params = bp["random"][cible]["params"]
                     y = Y_log[:, j]

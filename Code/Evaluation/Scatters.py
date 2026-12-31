@@ -20,10 +20,10 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 
 BASE = Path(__file__).resolve().parent
 RACINE = BASE.parent
-sys.path.insert(0, str(RACINE / "0_data"))
-sys.path.insert(0, str(RACINE / "4_MLP"))
-sys.path.insert(0, str(RACINE / "5_PGNN"))
-from commun import SEEDS, TARGETS, LOG_TARGETS, charger_donnees, SEED_PRINCIPAL
+sys.path.insert(0, str(RACINE / "Chargement"))
+sys.path.insert(0, str(RACINE / "MLP"))
+sys.path.insert(0, str(RACINE / "PGNN"))
+from Commun import SEEDS, TARGETS, LOG_TARGETS, charger_donnees, SEED_PRINCIPAL
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
@@ -32,7 +32,7 @@ from xgboost import XGBRegressor
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 
 FIG = RACINE / "figures"; FIG.mkdir(exist_ok=True)
-BP_DIR = RACINE / "best_params"
+BP_DIR = RACINE / "Hyperparams"
 
 UNITES = {"rho_d": "kg/m³", "lambda": "W/(m·K)", "Cp": "J/(kg·K)", "Ab": "%", "Rc": "MPa"}
 NOMS_LONGS = {"rho_d": "Masse volumique sèche",
@@ -58,7 +58,7 @@ def prep_cible_classique(y_raw, tr_idx, cible):
 
 
 def predire_classique(nom, X, Y, feature_names, tr_idx, te_idx, seed):
-    bp = json.loads((BP_DIR / f"best_{nom}.json").read_text(encoding="utf-8"))["random"]
+    bp = json.loads((BP_DIR / f"Best_{nom}.json").read_text(encoding="utf-8"))["random"]
     preds = {}
     for cible in TARGETS:
         if cible not in bp: preds[cible] = None; continue
@@ -101,7 +101,7 @@ def predire_neuronaux(nom, X, Y, feature_names, tr_idx, te_idx, seed):
     """Utilise les scripts d'entrainement du modele neuronal."""
     import importlib.util
     # On ajoute le bon dossier au path pour que l'import relatif "from architecture_xxx import ..." marche
-    dossier = RACINE / ("4_MLP" if nom == "MLP" else "5_PGNN")
+    dossier = RACINE / ("MLP" if nom == "MLP" else "PGNN")
     if str(dossier) not in sys.path:
         sys.path.insert(0, str(dossier))
     train_file = dossier / "entrainement_et_evaluation.py"

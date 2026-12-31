@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Architecture PGNN dynamique : identique au MLP, charge les hp depuis best_params/best_PGNN.json.
+"""Architecture PGNN dynamique : identique au MLP, charge les hp depuis Hyperparams/Best_PGNN.json.
 
 L'archi est partagee avec le MLP (meme tronc, meme tetes, memes embeddings). Seule la
 perte differe (data + physique dans entrainement_et_evaluation.py).
@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 
-_BEST = Path(__file__).resolve().parent.parent / "best_params" / "best_PGNN.json"
+_BEST = Path(__file__).resolve().parent.parent / "Hyperparams" / "Best_PGNN.json"
 _HP = json.loads(_BEST.read_text(encoding="utf-8"))
 
 HIDDEN = int(_HP["hidden"])
